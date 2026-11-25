@@ -1,6 +1,8 @@
 import Appointment from '@/models/Appointment';
 import AvailableSlot from '@/models/AvailableSlot';
+import Blacklist from '@/models/Blacklist';
 import { sanitizeSearchInput } from '@/utils/sanitize';
+import { BOOKING_RESTRICTED_CODE, BOOKING_RESTRICTED_MESSAGE } from '@/utils/blacklist';
 
 // SIMPLE: Remove all timezone helper functions
 // Get clinic schedule (static for display)
@@ -86,6 +88,24 @@ const getAvailableDates = async () => {
 
 // Book an appointment - SIMPLE VERSION
 const bookAppointment = async (patientData) => {
+  // Blacklist check runs BEFORE any session, slot lookup or write.
+  // If this query throws, the error propagates and nothing is booked (fail closed).
+  const blacklistMatch = await Blacklist.findActiveMatch({
+    firstName: patientData.firstName,
+    lastName: patientData.lastName,
+    email: patientData.email,
+    phone: patientData.cellPhone,
+  });
+
+  if (blacklistMatch) {
+    console.warn(`Booking blocked by blacklist entry ${blacklistMatch._id}`);
+    return {
+      success: false,
+      code: BOOKING_RESTRICTED_CODE,
+      message: BOOKING_RESTRICTED_MESSAGE
+    };
+  }
+
   const session = await Appointment.startSession();
 
   try {

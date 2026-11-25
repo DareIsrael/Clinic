@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { appointmentService } from '@/services/appointmentService';
 import dbConnect from '@/utils/db';
 import { sendEmail } from '@/utils/emailService';
+import { BOOKING_RESTRICTED_CODE } from '@/utils/blacklist';
 
 // Updated email function - only sends confirmation email
 async function sendAppointmentConfirmationEmail(appointment) {
@@ -19,11 +20,11 @@ async function sendAppointmentConfirmationEmail(appointment) {
         <style>
           body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
           .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-          .header { background-color: #059669; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
-          .content { background-color: #f0fdf4; padding: 30px; border-radius: 0 0 8px 8px; }
-          .details { background-color: white; padding: 20px; border-radius: 8px; margin: 20px 0; border: 1px solid #bbf7d0; }
+          .header { background-color: #0284c7; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
+          .content { background-color: #f0f9ff; padding: 30px; border-radius: 0 0 8px 8px; }
+          .details { background-color: white; padding: 20px; border-radius: 8px; margin: 20px 0; border: 1px solid #bae6fd; }
           .footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 14px; }
-          .highlight { color: #059669; font-weight: bold; }
+          .highlight { color: #0284c7; font-weight: bold; }
         </style>
       </head>
       <body>
@@ -154,7 +155,16 @@ export async function POST(request) {
       );
     }
 
+    // bookAppointment checks the blacklist before creating anything
     const result = await appointmentService.bookAppointment(data);
+
+    if (result.code === BOOKING_RESTRICTED_CODE) {
+      // No appointment created, no email sent
+      return NextResponse.json(
+        { success: false, code: result.code, message: result.message },
+        { status: 403 }
+      );
+    }
     
     if (result.success) {
       // Send booking confirmation email

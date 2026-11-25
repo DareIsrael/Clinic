@@ -12,7 +12,9 @@ import AppointmentBroadcastTab from "@/components/admin/AppointmentBroadcastTab"
 import BroadcastHistoryTab from "@/components/admin/BroadcastHistoryTab";
 import SettingsTab from "@/components/admin/SettingsTab";
 import EmergencyTeaserTab from "@/components/admin/EmergencyTeaserTab";
+import BlacklistTab from "@/components/admin/BlacklistTab";
 import {
+  Ban,
   LayoutGrid,
   ClipboardList,
   Calendar,
@@ -171,6 +173,7 @@ export default function AdminDashboard() {
       icon: AlertTriangle,
       target: "emergency-teaser",
     },
+    { id: "blacklist", label: "Blacklist", icon: Ban, target: "blacklist" },
   ];
 
   const commsNav = [
@@ -775,6 +778,7 @@ export default function AdminDashboard() {
               {activeTab === "reports" && <ReportsTab />}
               {activeTab === "announcements" && <AnnouncementsTab />}
               {activeTab === "emergency-teaser" && <EmergencyTeaserTab />}
+              {activeTab === "blacklist" && <BlacklistTab />}
               {activeTab === "appointments" && <AppointmentsTab />}
               {activeTab === "slots" && <SlotManagement />}
               {activeTab === "waitlist-broadcast" && <WaitlistBroadcastTab />}

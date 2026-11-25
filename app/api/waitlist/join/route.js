@@ -280,11 +280,31 @@
 import { NextResponse } from 'next/server';
 import dbConnect from '@/utils/db';
 import Waitlist from '@/models/Waitlist';
+import Blacklist from '@/models/Blacklist';
 import { sendEmail } from '@/utils/emailService';
+import { BOOKING_RESTRICTED_CODE, BOOKING_RESTRICTED_MESSAGE } from '@/utils/blacklist';
 
 export async function POST(request) {
   try {
     await dbConnect();
+
+    const body = await request.json();
+
+    // Blacklist check BEFORE any database change or email
+    const blacklistMatch = await Blacklist.findActiveMatch({
+      firstName: body?.firstName,
+      lastName: body?.lastName,
+      email: body?.email,
+      phone: body?.cellPhone,
+    });
+    if (blacklistMatch) {
+      console.warn(`Waitlist registration blocked by blacklist entry ${blacklistMatch._id}`);
+      return NextResponse.json(
+        { success: false, code: BOOKING_RESTRICTED_CODE, message: BOOKING_RESTRICTED_MESSAGE },
+        { status: 403 }
+      );
+    }
+
     // Drop legacy unique email index if it exists in MongoDB to allow family members to share email addresses
     try {
       await Waitlist.collection.dropIndex('email_1');
@@ -292,7 +312,6 @@ export async function POST(request) {
       // Ignore if index doesn't exist
     }
 
-    const body = await request.json();
     const {
       firstName,
       lastName,

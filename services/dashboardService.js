@@ -282,4 +282,25 @@ export const dashboardService = {
     const response = await api.delete(`/emergency-teaser/${id}`);
     return response.data;
   },
+
+  // Blacklist management (admin/doctor only)
+  getBlacklist: async (params = {}) => {
+    const response = await api.get('/admin/blacklist', { params });
+    return response.data;
+  },
+
+  createBlacklistEntry: async (entryData) => {
+    const response = await api.post('/admin/blacklist', entryData);
+    return response.data;
+  },
+
+  updateBlacklistEntry: async (id, entryData) => {
+    const response = await api.put(`/admin/blacklist/${id}`, entryData);
+    return response.data;
+  },
+
+  deleteBlacklistEntry: async (id) => {
+    const response = await api.delete(`/admin/blacklist/${id}`);
+    return response.data;
+  },
 };
