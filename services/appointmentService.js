@@ -44,18 +44,19 @@ const getAvailableDates = async () => {
     const today = new Date();
     const todayString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
-    // Get dates that have at least one available slot AND are today or in the future
+    // Get dates that have at least one configured slot AND are today or in the future.
+    // Dates whose slots are all booked are kept so they can be shown as "Fully Booked".
     const slots = await AvailableSlot.aggregate([
       {
         $match: {
-          isAvailable: true,
           date: { $gte: todayString } // ONLY include today and future dates
         }
       },
       {
         $group: {
           _id: "$date",
-          availableSlots: { $sum: 1 }
+          availableSlots: { $sum: { $cond: [{ $eq: ["$isAvailable", true] }, 1, 0] } },
+          totalSlots: { $sum: 1 }
         }
       },
       { $sort: { "_id": 1 } }
@@ -76,6 +77,8 @@ const getAvailableDates = async () => {
         date: slot._id,  // Use the date string directly
         dayName: days[dateObj.getDay()],
         availableSlots: slot.availableSlots,
+        totalSlots: slot.totalSlots,
+        isFullyBooked: slot.availableSlots === 0,
         isToday: slot._id === todayString,
         isTomorrow: slot._id === tomorrowString
       };

@@ -129,6 +129,10 @@ export default function AppointmentBooking() {
   };
 
   const handleDateSelect = (date) => {
+    // Fully booked dates are displayed but cannot be selected
+    const dateInfo = availableDates.find((d) => d.date === date);
+    if (dateInfo?.isFullyBooked) return;
+
     setSelectedDate(date);
     setFormData(prev => ({ ...prev, appointmentDate: date }));
     setSelectedTime('');
@@ -375,10 +379,14 @@ export default function AppointmentBooking() {
                       <button
                         key={dateInfo.date}
                         onClick={() => handleDateSelect(dateInfo.date)}
-                        className={`p-5 rounded-xl border-2 transition-all duration-200 text-left hover:shadow-md ${
-                          selectedDate === dateInfo.date
-                            ? 'border-sky-500 bg-sky-50 shadow-sky-100'
-                            : 'border-gray-200 bg-white hover:border-sky-300'
+                        disabled={dateInfo.isFullyBooked}
+                        aria-disabled={dateInfo.isFullyBooked}
+                        className={`p-5 rounded-xl border-2 transition-all duration-200 text-left ${
+                          dateInfo.isFullyBooked
+                            ? 'border-gray-200 bg-gray-50 opacity-75 cursor-not-allowed'
+                            : selectedDate === dateInfo.date
+                            ? 'border-sky-500 bg-sky-50 shadow-sky-100 hover:shadow-md'
+                            : 'border-gray-200 bg-white hover:border-sky-300 hover:shadow-md'
                         }`}
                       >
                         <div className="flex items-start justify-between">
@@ -401,8 +409,16 @@ export default function AppointmentBooking() {
                           </div>
                         </div>
                         <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
-                          <span className="text-sm text-gray-600">Available slots</span>
-                          <span className="font-semibold text-sky-600">{dateInfo.availableSlots || 0}</span>
+                          {dateInfo.isFullyBooked ? (
+                            <span className="px-3 py-1 rounded-full text-sm font-semibold bg-red-100 text-red-700">
+                              Fully Booked
+                            </span>
+                          ) : (
+                            <>
+                              <span className="text-sm text-gray-600">Available slots</span>
+                              <span className="font-semibold text-sky-600">{dateInfo.availableSlots || 0}</span>
+                            </>
+                          )}
                         </div>
                       </button>
                     ))}
