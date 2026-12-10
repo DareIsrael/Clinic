@@ -10,10 +10,10 @@ export default function ScrollMotionProvider({ children }) {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
-    // Scroll to top on route change only if user has scrolled down
-    if (window.scrollY > 0) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    let rafId;
+    const html = document.documentElement;
+    const prevScrollBehavior = html.style.scrollBehavior;
+    let changedScrollBehavior = false;
 
     // Handle scroll position to toggle back-to-top button
     const handleScroll = () => {
@@ -23,6 +23,23 @@ export default function ScrollMotionProvider({ children }) {
         setShowScrollTop(false);
       }
     };
+
+    // Instantly reset scroll to top on route change (prevents iOS Safari clamping near footer)
+    if (!window.location.hash) {
+      html.style.scrollBehavior = "auto";
+      changedScrollBehavior = true;
+      window.scrollTo(0, 0);
+      html.scrollTop = 0;
+      document.body.scrollTop = 0;
+      rafId = requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
+        html.scrollTop = 0;
+        document.body.scrollTop = 0;
+        html.style.scrollBehavior = prevScrollBehavior;
+        changedScrollBehavior = false;
+        handleScroll();
+      });
+    }
 
     window.addEventListener("scroll", handleScroll, { passive: true });
 
@@ -110,6 +127,10 @@ export default function ScrollMotionProvider({ children }) {
     document.addEventListener("click", handleAnchorClick);
 
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (changedScrollBehavior) {
+        html.style.scrollBehavior = prevScrollBehavior;
+      }
       clearTimeout(timer);
       observer.disconnect();
       window.removeEventListener("scroll", handleScroll);

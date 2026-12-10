@@ -208,7 +208,7 @@ body {
 
 /* ── Smooth Scrolling & Slick Motion Enhancements ───── */
 html {
-  scroll-behavior: smooth !important;
+  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 

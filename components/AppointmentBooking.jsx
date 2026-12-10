@@ -6,7 +6,7 @@ export default function AppointmentBooking() {
   const { language } = useLanguage();
   // State management
   const [step, setStep] = useState(1);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const hasTrackedRef = useRef(false);
@@ -55,6 +55,10 @@ export default function AppointmentBooking() {
   ];
 
   useEffect(() => {
+    // Ensure booking page always starts at the top on mobile/iOS navigation
+    if (typeof window !== 'undefined' && !window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
     fetchClinicData();
   }, []);
 

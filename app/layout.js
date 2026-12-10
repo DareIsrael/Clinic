@@ -114,7 +114,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
         {/* Lightweight 64x64 Favicon (3.7 KB vs 40 KB 911x1416 PNG) */}
         <link rel="icon" href="/favicon-64.png" type="image/png" />
