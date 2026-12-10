@@ -979,54 +979,51 @@ export default function Home() {
         className="relative min-h-[calc(100vh-4.5rem)] flex flex-col bg-gray-900 overflow-hidden lg:hidden"
       >
         <div className="mobile-hero-bg absolute inset-0 bg-cover bg-center bg-no-repeat">
-          <div className="absolute inset-0 bg-gradient-to-b from-sky-900/85 via-sky-900/70 to-slate-900/85" />
+          <div className="absolute inset-0 bg-gradient-to-b from-sky-950/80 via-sky-900/75 to-slate-950/85" />
         </div>
 
-        <div className="relative z-10 flex flex-col px-4 py-4 flex-1 justify-center max-w-md mx-auto w-full">
-          <div className="w-full mb-3 empty:hidden empty:mb-0">
+        <div className="relative z-10 flex flex-col px-5 py-8 flex-1 justify-center max-w-md mx-auto w-full">
+          <div className="w-full mb-4 empty:hidden empty:mb-0">
             <Announcements />
           </div>
 
-          <div className="w-full bg-white rounded-2xl p-5 border border-white/40 shadow-2xl">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sky-50/90 border border-sky-200/90 text-sky-800 text-xs sm:text-sm font-semibold tracking-wide mb-3 shadow-sm shadow-sky-500/5">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500" />
-              </span>
+          <div className="w-full">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold tracking-wide mb-4 shadow-sm">
+              
               Accepting New Patients
             </div>
 
-            <h1 className="text-2xl font-extrabold text-slate-900 mb-2 leading-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3 leading-[1.15] drop-shadow-sm">
               Family Doctor & Walk-In Clinic in Downtown Ottawa
             </h1>
-            <div className="w-12 h-1 bg-sky-600 rounded-full mb-3" />
-            <p className="text-slate-600 text-sm font-medium mb-4">
+            <div className="w-14 h-1 bg-sky-400 rounded-full mb-4" />
+            <p className="text-sky-100 text-base sm:text-lg font-medium mb-6 leading-relaxed">
               Same day visits. Online booking. No phone wait.
             </p>
 
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-3">
               <Link
                 href="/appointment"
-                className="btn-breathe bg-sky-600 hover:bg-sky-700 text-white px-4 py-3 rounded-xl font-bold text-sm text-center transition-all duration-300 hover:shadow-lg flex items-center justify-center gap-2"
+                className="btn-breathe bg-sky-500 hover:bg-sky-400 text-white px-5 py-3.5 rounded-xl font-bold text-base text-center shadow-lg shadow-sky-950/30 transition-all duration-300 flex items-center justify-center gap-2"
               >
                 Book Appointment
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
                 </svg>
               </Link>
               <a
                 href="tel:+13438873470"
-                className="bg-white border border-slate-300 text-slate-700 hover:text-sky-600 hover:border-sky-400 px-4 py-3 rounded-xl font-bold text-sm text-center transition-all duration-300 hover:shadow-md flex items-center justify-center gap-2"
+                className="bg-white/15 backdrop-blur-md border border-white/30 text-white hover:bg-white/25 px-5 py-3.5 rounded-xl font-bold text-base text-center transition-all duration-300 shadow-sm flex items-center justify-center gap-2"
               >
                 Call Now
-                <svg className="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
               </a>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] font-semibold text-sky-700">
-              <svg className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <div className="mt-6 pt-4 border-t border-white/20 flex items-center gap-2 text-xs sm:text-sm font-semibold text-sky-100">
+              <svg className="w-4 h-4 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
               <span>Walk-Ins & Roster Appointments Available Today</span>
@@ -1045,10 +1042,10 @@ export default function Home() {
     <div className="w-full max-w-xl ml-auto animate-fade-in-up">
       {/* Badge */}
       <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sky-50/90 border border-sky-200/90 shadow-sm shadow-sky-500/5 mb-5 transition-all hover:bg-sky-100/70">
-        <span className="relative flex h-2.5 w-2.5">
+        {/* <span className="relative flex h-2.5 w-2.5">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-500" />
-        </span>
+        </span> */}
         <span className="text-xs xl:text-sm font-semibold tracking-wide text-sky-800">
           Accepting New Patients
         </span>
