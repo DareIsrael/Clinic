@@ -57,48 +57,25 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* decorative graphic */}
-          <div className="hidden md:grid h-[290px] place-items-center">
+          {/* hero image */}
+          <div className="w-full flex items-center justify-center">
             <div
-              className="relative w-[94%] h-full overflow-hidden rounded-[26px]"
+              className="relative w-full md:w-[94%] aspect-[2000/1231] overflow-hidden rounded-[22px] md:rounded-[26px]"
               style={{
-                background: 'linear-gradient(160deg,#fafdff,#dbf2ff)',
                 border: '1px solid #c7e8fb',
                 boxShadow: '0 11px 36px rgba(8,45,81,0.075)',
+                background: '#eaf7ff',
               }}
             >
-              {/* orbs */}
-              <div className="absolute rounded-full" style={{ left: -33, bottom: -73, width: 260, height: 260, background: 'rgba(172,223,255,0.57)' }} />
-              <div className="absolute rounded-full" style={{ right: -45, top: -76, width: 220, height: 220, background: '#c8ecff' }} />
-              {/* tag */}
-              <p className="absolute text-xs font-extrabold uppercase tracking-[1.6px]" style={{ left: 26, top: 30, color: '#0063a4' }}>
-                Care for you &amp; your family
-              </p>
-              {/* facility */}
-              <div
-                className="absolute left-[60px] right-[60px] bottom-[25px] h-[145px] rounded-[18px] bg-white"
-                style={{ boxShadow: '0 15px 30px rgba(7,92,156,0.12)', border: '1px solid #ddf0fa' }}
-              >
-                <span className="absolute font-extrabold leading-none" style={{ left: 28, top: 31, color: '#0077be', fontSize: 55 }}>✚</span>
-                <div
-                  className="absolute rounded-[10px]"
-                  style={{
-                    right: 34, top: 24, width: 110, height: 80, border: '7px solid #bde3f7',
-                    background: 'linear-gradient(90deg,#effaff 49%,#bde3f7 49%,#bde3f7 54%,#effaff 54%)',
-                  }}
-                />
-              </div>
-              {/* quote */}
-              <div
-                className="absolute rounded-[10px] text-white text-[13px]"
-                style={{
-                  right: 25, bottom: 28, transform: 'translateY(23px)',
-                  background: '#0676bb', padding: '13px 15px',
-                  boxShadow: '0 11px 36px rgba(8,45,81,0.075)', maxWidth: 240,
-                }}
-              >
-                Welcoming care, close to home.
-              </div>
+              <Image
+                src="/About_Stmary.jpeg"
+                alt="Physician smiling and speaking with a family at St Mary Rideau Family Clinic"
+                fill
+                priority
+                quality={85}
+                sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1260px) 40vw, 500px"
+                className="object-cover object-center"
+              />
             </div>
           </div>
         </div>
